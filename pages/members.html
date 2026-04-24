@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Members - TeamTask Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body data-page-title="Members" data-active-page="members">
+  <div class="app-shell" data-layout="app"></div>
+  <div id="pageContent">
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">Organization members</p><h2>Roles and access</h2></div><button class="primary-action" type="button"><span class="material-symbols-outlined" aria-hidden="true">group_add</span>Add Member</button></div>
+      <div class="table-wrap">
+        <table class="member-table">
+          <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th></tr></thead>
+          <tbody>
+            <tr><td><span class="person-cell"><span class="avatar">MC</span>Maya Chen</span></td><td>maya@teamtask.test</td><td><span class="pill danger">Owner</span></td><td>Apr 12, 2026</td></tr>
+            <tr><td><span class="person-cell"><span class="avatar purple">NP</span>Niran Patel</span></td><td>niran@teamtask.test</td><td><span class="pill progress">Admin</span></td><td>Apr 14, 2026</td></tr>
+            <tr><td><span class="person-cell"><span class="avatar orange">LO</span>Lena Ortiz</span></td><td>lena@teamtask.test</td><td><span class="pill calm">Member</span></td><td>Apr 15, 2026</td></tr>
+            <tr><td><span class="person-cell"><span class="avatar blue">SR</span>Sam Rivera</span></td><td>sam@teamtask.test</td><td><span class="pill calm">Member</span></td><td>Apr 17, 2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="empty-state" hidden><span class="material-symbols-outlined" aria-hidden="true">group_off</span>No members yet. Invite your first teammate.</p>
+    </section>
+    <section class="panel" style="margin-top:18px">
+      <div class="section-heading"><div><p class="eyebrow">Permission matrix</p><h2>Owner, admin, member</h2></div></div>
+      <div class="matrix-wrap">
+        <table class="permission-table">
+          <thead><tr><th>Action</th><th>Owner</th><th>Admin</th><th>Member</th></tr></thead>
+          <tbody>
+            <tr><td>Manage organization</td><td>Yes</td><td>No</td><td>No</td></tr>
+            <tr><td>Manage members</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+            <tr><td>Create projects</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+            <tr><td>Update assigned tasks</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <script src="../assets/js/layout.js"></script>
+</body>
+</html>

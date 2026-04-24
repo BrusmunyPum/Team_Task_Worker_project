@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - TeamTask Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body data-page-title="Dashboard" data-active-page="dashboard">
+  <div class="app-shell" data-layout="app"></div>
+  <div id="pageContent">
+    <div class="page-stack">
+      <p class="error-banner" hidden><span class="material-symbols-outlined" aria-hidden="true">error</span>Something went wrong. Try refreshing.</p>
+      <section class="metric-grid">
+        <article class="metric-card"><span class="material-symbols-outlined" aria-hidden="true">folder_open</span><div><strong>8</strong><small>Active projects</small></div></article>
+        <article class="metric-card"><span class="material-symbols-outlined" aria-hidden="true">task_alt</span><div><strong>42</strong><small>Open tasks</small></div></article>
+        <article class="metric-card"><span class="material-symbols-outlined" aria-hidden="true">event</span><div><strong>12</strong><small>Due this week</small></div></article>
+        <article class="metric-card"><span class="material-symbols-outlined" aria-hidden="true">groups</span><div><strong>9</strong><small>Members</small></div></article>
+      </section>
+      <section class="split-layout">
+        <div class="panel">
+          <div class="section-heading"><div><p class="eyebrow">Status breakdown</p><h2>Task flow</h2></div><a href="task-board.html">Open board</a></div>
+          <div class="status-grid">
+            <article class="project-card"><h3>To do</h3><p>14 tasks ready for planning.</p></article>
+            <article class="project-card"><h3>In progress</h3><p>17 tasks owned by the team.</p></article>
+            <article class="project-card"><h3>Review</h3><p>7 tasks waiting on feedback.</p></article>
+            <article class="project-card"><h3>Done</h3><p>24 tasks completed this sprint.</p></article>
+          </div>
+        </div>
+        <aside class="panel">
+          <div class="section-heading"><div><p class="eyebrow">Quick links</p><h2>Next actions</h2></div></div>
+          <div class="form-stack">
+            <a class="secondary-action" href="projects.html"><span class="material-symbols-outlined" aria-hidden="true">add_box</span>Create project</a>
+            <a class="secondary-action" href="task-board.html"><span class="material-symbols-outlined" aria-hidden="true">playlist_add</span>Create task</a>
+            <a class="secondary-action" href="members.html"><span class="material-symbols-outlined" aria-hidden="true">group_add</span>View team</a>
+          </div>
+        </aside>
+      </section>
+      <section class="split-layout">
+        <div class="panel">
+          <div class="section-heading"><div><p class="eyebrow">Upcoming</p><h2>Deadlines</h2></div></div>
+          <div class="activity-list">
+            <article><span class="avatar">MC</span><div><strong>JWT login flow</strong><small>Authentication project, due Apr 29.</small></div></article>
+            <article><span class="avatar purple">NP</span><div><strong>Organization CRUD</strong><small>Workspace module, due May 2.</small></div></article>
+            <article><span class="avatar orange">LO</span><div><strong>Task filter API review</strong><small>Task module, due May 4.</small></div></article>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="section-heading"><div><p class="eyebrow">Recent activity</p><h2>Team updates</h2></div></div>
+          <div class="activity-list">
+            <article><span class="avatar blue">SR</span><div><strong>Sam completed prototype shell</strong><small>Static HTML, CSS, and JavaScript are ready.</small></div></article>
+            <article><span class="avatar">MC</span><div><strong>Maya added auth notes</strong><small>Error states and protected route behavior documented.</small></div></article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script src="../assets/js/layout.js"></script>
+</body>
+</html>

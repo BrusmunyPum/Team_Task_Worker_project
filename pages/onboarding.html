@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onboarding - TeamTask Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-intro">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark material-symbols-outlined" aria-hidden="true">hub</span>
+        <span><strong>TeamTask Pro</strong><small>Project Management</small></span>
+      </a>
+      <div>
+        <p class="eyebrow">Workspace setup</p>
+        <h1>Set up Acme Workspace</h1>
+      </div>
+      <div class="wizard-steps">
+        <span class="wizard-step active">1. Organization</span>
+        <span class="wizard-step">2. Members</span>
+        <span class="wizard-step">3. First project</span>
+      </div>
+    </section>
+    <section class="auth-form-card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Step 1 of 3</p>
+          <h2>Create organization</h2>
+        </div>
+      </div>
+      <form class="form-stack">
+        <label class="form-label">Organization name<input class="form-input" type="text" value="Acme Workspace" /></label>
+        <label class="form-label">Workspace slug<input class="form-input" type="text" value="acme" /></label>
+        <label class="form-label">Invite members<textarea class="form-input" placeholder="niran@teamtask.test, lena@teamtask.test"></textarea></label>
+        <label class="form-label">First project<input class="form-input" type="text" value="Frontend Integration" /></label>
+        <a class="primary-action" href="dashboard.html"><span class="material-symbols-outlined" aria-hidden="true">rocket_launch</span>Finish setup</a>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Board - TeamTask Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body data-page-title="Task Board" data-active-page="tasks">
+  <div class="app-shell" data-layout="app"></div>
+  <div id="pageContent">
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">Kanban</p><h2>Task status workflow</h2></div>
+        <button class="primary-action" type="button" data-modal-open="#taskModal"><span class="material-symbols-outlined" aria-hidden="true">add_task</span>New Task</button>
+      </div>
+      <div class="toolbar">
+        <label class="search"><span class="material-symbols-outlined" aria-hidden="true">search</span><input id="boardSearch" type="search" placeholder="Search tasks or assignees" /></label>
+      </div>
+      <div class="board-grid">
+        <section class="board-column"><header>To do <span>2</span></header><article class="task-card" data-task-card="organization crud niran"><span class="pill warning">Medium</span><h3>Create organization CRUD</h3><p>Workspace model and role checks.</p><div class="card-meta"><span class="avatar purple">NP</span><a class="auth-link" href="task-detail.html">Open</a></div></article><article class="task-card" data-task-card="settings page lena"><span class="pill calm">Low</span><h3>Workspace settings screen</h3><p>Basic organization details and owner state.</p><div class="card-meta"><span class="avatar orange">LO</span><a class="auth-link" href="task-detail.html">Open</a></div></article></section>
+        <section class="board-column"><header>In progress <span>2</span></header><article class="task-card" data-task-card="jwt login maya"><span class="pill danger">High</span><h3>Implement JWT login flow</h3><p>Auth endpoints and protected route testing.</p><div class="card-meta"><span class="avatar">MC</span><a class="auth-link" href="task-detail.html">Open</a></div></article><article class="task-card" data-task-card="dashboard widgets sam"><span class="pill warning">Medium</span><h3>Dashboard status widgets</h3><p>Counts for todo, progress, review, and done.</p><div class="card-meta"><span class="avatar blue">SR</span><a class="auth-link" href="task-detail.html">Open</a></div></article></section>
+        <section class="board-column"><header>Review <span>1</span></header><article class="task-card" data-task-card="task filters lena"><span class="pill warning">Medium</span><h3>Review task filter query params</h3><p>Status, priority, assignee, and due date.</p><div class="card-meta"><span class="avatar orange">LO</span><a class="auth-link" href="task-detail.html">Open</a></div></article></section>
+        <section class="board-column"><header>Done <span>1</span></header><article class="task-card" data-task-card="static prototype sam"><span class="pill calm">Low</span><h3>Build static prototype shell</h3><p>HTML, CSS, and JavaScript foundation.</p><div class="card-meta"><span class="avatar blue">SR</span><a class="auth-link" href="task-detail.html">Open</a></div></article></section>
+      </div>
+      <p id="boardEmptyState" class="empty-state" hidden><span class="material-symbols-outlined" aria-hidden="true">search_off</span>No tasks match that search.</p>
+    </section>
+  </div>
+  <div class="modal-backdrop" id="taskModal" hidden>
+    <section class="task-modal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+      <div class="section-heading"><div><p class="eyebrow">Task form</p><h2 id="taskModalTitle">Create or edit task</h2></div><button class="icon-button" type="button" data-modal-close aria-label="Close task form"><span class="material-symbols-outlined" aria-hidden="true">close</span></button></div>
+      <form class="task-form">
+        <label>Title<input type="text" value="Write API error response contract" /></label>
+        <label>Description<textarea>Define shared error shapes before frontend integration.</textarea></label>
+        <div class="form-grid"><label>Status<select><option>To do</option><option selected>In progress</option><option>Review</option><option>Done</option></select></label><label>Priority<select><option>Low</option><option selected>Medium</option><option>High</option><option>Urgent</option></select></label></div>
+        <div class="form-grid"><label>Assignee<select><option>Maya Chen</option><option>Niran Patel</option><option>Lena Ortiz</option><option>Sam Rivera</option></select></label><label>Due date<input type="date" value="2026-05-06" /></label></div>
+        <div class="modal-actions"><button class="secondary-action" type="button" data-modal-close>Cancel</button><button class="primary-action" type="button" data-modal-close><span class="material-symbols-outlined" aria-hidden="true">save</span>Save Changes</button></div>
+      </form>
+    </section>
+  </div>
+  <script src="../assets/js/layout.js"></script>
+</body>
+</html>

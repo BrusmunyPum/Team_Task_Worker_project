@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects - TeamTask Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body data-page-title="Projects" data-active-page="projects">
+  <div class="app-shell" data-layout="app"></div>
+  <div id="pageContent">
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">Project list</p><h2>All active delivery work</h2></div>
+        <button class="primary-action" type="button"><span class="material-symbols-outlined" aria-hidden="true">add</span>Create Project</button>
+      </div>
+      <div class="toolbar">
+        <label class="search"><span class="material-symbols-outlined" aria-hidden="true">search</span><input type="search" placeholder="Search projects" /></label>
+        <label class="select-control">Status<select><option>All</option><option>Active</option><option>Archived</option></select></label>
+      </div>
+      <div class="project-grid">
+        <article class="project-card"><span class="pill progress">Active</span><h3>Frontend Integration</h3><p>Connect V1 screens to the future Next.js frontend and API modules.</p><div class="card-meta"><span class="pill warning">24 tasks</span><span class="pill neutral">Due May 14</span></div><div class="avatar-stack"><span class="avatar">MC</span><span class="avatar purple">NP</span><span class="avatar orange">LO</span></div></article>
+        <article class="project-card"><span class="pill progress">Active</span><h3>Authentication</h3><p>Register, login, JWT session handling, protected routes, and profile basics.</p><div class="card-meta"><span class="pill warning">11 tasks</span><span class="pill neutral">Due Apr 29</span></div><div class="avatar-stack"><span class="avatar">MC</span><span class="avatar blue">SR</span></div></article>
+        <article class="project-card"><span class="pill calm">Planning</span><h3>Organization Management</h3><p>Workspace creation, member roles, permissions, and owner controls.</p><div class="card-meta"><span class="pill warning">9 tasks</span><span class="pill neutral">Due May 8</span></div><div class="avatar-stack"><span class="avatar purple">NP</span><span class="avatar orange">LO</span></div></article>
+      </div>
+      <p class="empty-state" hidden><span class="material-symbols-outlined" aria-hidden="true">folder_off</span>No projects yet. Create your first project.</p>
+    </section>
+  </div>
+  <script src="../assets/js/layout.js"></script>
+</body>
+</html>

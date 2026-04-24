@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - TeamTask Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-intro">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark material-symbols-outlined" aria-hidden="true">hub</span>
+        <span><strong>TeamTask Pro</strong><small>Project Management</small></span>
+      </a>
+      <div>
+        <p class="eyebrow">Secure workspace access</p>
+        <h1>Welcome back to your delivery hub</h1>
+      </div>
+      <p>Sign in to manage projects, task ownership, due dates, and team collaboration from the V1 prototype.</p>
+    </section>
+    <section class="auth-form-card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Login</p>
+          <h2>Sign in</h2>
+        </div>
+      </div>
+      <p class="error-banner" hidden><span class="material-symbols-outlined" aria-hidden="true">error</span>Invalid email or password.</p>
+      <form class="form-stack">
+        <label class="form-label">Email<input class="form-input" type="email" value="maya@teamtask.test" /></label>
+        <label class="form-label">Password<input class="form-input" type="password" value="password" /></label>
+        <a class="primary-action" href="dashboard.html"><span class="material-symbols-outlined" aria-hidden="true">login</span>Sign in</a>
+        <p class="form-help">Do not have an account? <a class="auth-link" href="register.html">Register</a></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

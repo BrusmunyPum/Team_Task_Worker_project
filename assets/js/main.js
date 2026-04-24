@@ -13,6 +13,10 @@ const statusButtons = Array.from(document.querySelectorAll(".segmented-control b
 const taskRows = Array.from(document.querySelectorAll(".task-table tbody tr"));
 const taskBody = document.querySelector(".task-table tbody");
 const taskEmptyState = document.querySelector("#taskEmptyState");
+const taskModal = document.querySelector("#taskModal");
+const openTaskModal = document.querySelector("#openTaskModal");
+const closeTaskModal = document.querySelector("#closeTaskModal");
+const cancelTaskModal = document.querySelector("#cancelTaskModal");
 
 let activeTaskStatus = "all";
 
@@ -106,6 +110,28 @@ if (taskSearchInput) {
 
 if (taskSortSelect) {
   taskSortSelect.addEventListener("change", sortTasks);
+}
+
+if (openTaskModal && taskModal) {
+  openTaskModal.addEventListener("click", () => {
+    taskModal.hidden = false;
+  });
+}
+
+[closeTaskModal, cancelTaskModal].forEach((button) => {
+  if (button && taskModal) {
+    button.addEventListener("click", () => {
+      taskModal.hidden = true;
+    });
+  }
+});
+
+if (taskModal) {
+  taskModal.addEventListener("click", (event) => {
+    if (event.target === taskModal) {
+      taskModal.hidden = true;
+    }
+  });
 }
 
 window.addEventListener("scroll", updateActiveNav, { passive: true });
