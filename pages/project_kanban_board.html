@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Workspace - Kanban Board</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary": "#001bca",
+                      "surface-tint": "#3748e7",
+                      "on-secondary-container": "#57657a",
+                      "on-primary": "#ffffff",
+                      "tertiary-container": "#00625a",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-high": "#e6e8ea",
+                      "tertiary-fixed-dim": "#6bd8cb",
+                      "secondary": "#515f74",
+                      "outline": "#757687",
+                      "on-surface-variant": "#454655",
+                      "on-background": "#191c1e",
+                      "on-secondary": "#ffffff",
+                      "primary-fixed-dim": "#bdc2ff",
+                      "on-primary-container": "#c5c9ff",
+                      "tertiary-fixed": "#89f5e7",
+                      "on-tertiary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#005049",
+                      "inverse-primary": "#bdc2ff",
+                      "inverse-on-surface": "#eff1f3",
+                      "secondary-fixed-dim": "#b9c7df",
+                      "surface-container-highest": "#e0e3e5",
+                      "on-surface": "#191c1e",
+                      "error": "#ba1a1a",
+                      "secondary-container": "#d5e3fc",
+                      "on-secondary-fixed": "#0d1c2e",
+                      "on-tertiary-fixed": "#00201d",
+                      "tertiary": "#004842",
+                      "on-error-container": "#93000a",
+                      "background": "#f7f9fb",
+                      "surface-bright": "#f7f9fb",
+                      "on-error": "#ffffff",
+                      "outline-variant": "#c5c5d8",
+                      "surface-dim": "#d8dadc",
+                      "error-container": "#ffdad6",
+                      "on-secondary-fixed-variant": "#3a485b",
+                      "surface-container-low": "#f2f4f6",
+                      "primary-container": "#2d3fe0",
+                      "surface": "#f7f9fb",
+                      "on-primary-fixed-variant": "#1328d1",
+                      "inverse-surface": "#2d3133",
+                      "surface-variant": "#e0e3e5",
+                      "on-tertiary-container": "#72dfd1",
+                      "on-primary-fixed": "#000865",
+                      "surface-container": "#eceef0",
+                      "primary-fixed": "#dfe0ff",
+                      "secondary-fixed": "#d5e3fc"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Inter"
+                      ],
+                      "body": [
+                              "Inter"
+                      ],
+                      "label": [
+                              "Inter"
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb; /* surface */
+            color: #191c1e; /* on-background */
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom Scrollbar for Kanban */
+        .kanban-scroll::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        .kanban-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .kanban-scroll::-webkit-scrollbar-thumb {
+            background-color: #d8dadc; /* surface-dim */
+            border-radius: 9999px;
+        }
+      </style>
+<style id="website-home-link-style">.website-home-link{position:fixed;right:18px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;gap:8px;padding:11px 14px;border-radius:12px;background:linear-gradient(135deg,#001bca,#2d3fe0);color:#fff;text-decoration:none;font:700 13px Inter,system-ui,sans-serif;box-shadow:0 18px 30px -16px rgba(25,28,30,.45)}.website-home-link:hover{filter:brightness(1.05)}</style></head>
+<body class="flex h-screen overflow-hidden bg-surface text-on-background"><a class="website-home-link" href="../index.html">Website Home</a>
+<!-- SideNavBar (Shared Component) -->
+<nav class="hidden md:flex flex-col h-full py-8 overflow-y-auto bg-[#f2f4f6] dark:bg-[#1e293b] shadow-none w-64 flex-shrink-0 z-30" style="border-right: none;">
+<!-- Header -->
+<div class="px-6 mb-8 flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg overflow-hidden bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary fill">layers</span>
+</div>
+<div>
+<h1 class="text-xl font-bold text-[#2D3FE0] font-headline tracking-tight">The Curator</h1>
+<p class="text-xs text-on-surface-variant uppercase tracking-wider font-semibold">Management Suite</p>
+</div>
+</div>
+<!-- Create Button -->
+<div class="px-4 mb-8">
+<button class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gradient-to-br from-primary to-primary-container text-on-primary font-bold shadow-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">add</span>
+                Create Project
+            </button>
+</div>
+<!-- Main Navigation -->
+<div class="flex-1 px-0 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200 mx-2 rounded-lg font-['Inter'] text-sm tracking-wide uppercase font-bold" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<!-- Active State: Projects -->
+<a class="flex items-center gap-3 px-4 py-3 text-[#2D3FE0] dark:text-[#5c6cf2] bg-white dark:bg-[#0f172a] rounded-r-full mr-4 font-['Inter'] text-sm tracking-wide uppercase font-bold relative overflow-hidden" href="#" style="background: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(242,244,246,0.5) 100%); box-shadow: 0 4px 20px -4px rgba(25, 28, 30, 0.04);">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<span class="material-symbols-outlined fill">assignment</span>
+                Projects
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200 mx-2 rounded-lg font-['Inter'] text-sm tracking-wide uppercase font-bold" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+                Calendar
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200 mx-2 rounded-lg font-['Inter'] text-sm tracking-wide uppercase font-bold" href="#">
+<span class="material-symbols-outlined">group</span>
+                Team
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200 mx-2 rounded-lg font-['Inter'] text-sm tracking-wide uppercase font-bold" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+                Reports
+            </a>
+</div>
+<!-- Footer Navigation -->
+<div class="mt-auto px-0 flex flex-col gap-1 pt-8 border-t border-outline-variant/15 mx-4">
+<a class="flex items-center gap-3 px-4 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200 rounded-lg font-['Inter'] text-sm tracking-wide uppercase font-bold" href="#">
+<span class="material-symbols-outlined">help</span>
+                Help
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200 rounded-lg font-['Inter'] text-sm tracking-wide uppercase font-bold" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Logout
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col min-w-0 overflow-hidden relative">
+<!-- TopNavBar (Shared Component Mobile Fallback & Header Area) -->
+<header class="flex justify-between items-center px-8 py-4 w-full bg-surface-container-lowest z-40" style="box-shadow: 0 4px 24px -4px rgba(25, 28, 30, 0.03);">
+<div class="flex items-center gap-4">
+<button class="md:hidden p-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div>
+<h2 class="text-3xl font-black tracking-tighter text-on-background font-headline">Website Redesign Q4</h2>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-[16px]">public</span>
+<span>Public Project</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant mx-1"></span>
+<span>Updated 2 hrs ago</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<!-- Search (from TopNavBar spec) -->
+<div class="hidden lg:flex items-center bg-surface-container-low rounded-full px-4 py-2 focus-within:ring-2 focus-within:ring-primary/40 focus-within:bg-surface-container-lowest transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48 placeholder:text-on-surface-variant/70 text-on-surface" placeholder="Search tasks..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-[#454655] hover:bg-[#e6e8ea] rounded-lg transition-all scale-95 active:duration-150 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-[#454655] hover:bg-[#e6e8ea] rounded-lg transition-all scale-95 active:duration-150">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-9 h-9 rounded-full bg-secondary-container overflow-hidden ml-2 cursor-pointer hover:ring-2 hover:ring-primary/30 transition-all border border-outline-variant/20">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="Close-up portrait of a young professional woman with dark hair in a well-lit studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2BhCUBvsmkx10GH0VVqoQi4eTYX8PL-4DsH8y0GAgBYZGCUGkqfZyNokuqWVbmhyt_qiMHhAddZS3CgJRez1-xa1S7dzsRRcJXpvhKb2SfB2IRBN5Wc6B7vu_JnzP_4czi_GtN3pOULis1bp4ytjsQacCJzxB7-HS89xV1VaPsQd6YZXZaA637Mro1CDNQrrP8w98peVcKYUwbFJZGrLwsA2XPckFz-k0JaMtiIM_n_LYmndtBc8U8VS4tO3y3zD8WtzrM4JYNiFU"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Board Filters & Actions -->
+<div class="px-8 py-4 flex flex-wrap justify-between items-center gap-4 bg-surface-container-low border-b border-outline-variant/10 z-10 relative shadow-sm">
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-lowest text-sm font-medium text-on-surface border border-outline-variant/20 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                    Filter
+                </button>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-lowest text-sm font-medium text-on-surface border border-outline-variant/20 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px]">group</span>
+                    Assignee
+                </button>
+<div class="h-6 w-px bg-outline-variant/30 mx-2"></div>
+<!-- Active View Toggle -->
+<div class="flex bg-surface-container-highest rounded-lg p-1">
+<button class="px-3 py-1 text-sm font-semibold rounded-md bg-surface-container-lowest text-primary shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">view_kanban</span>
+                        Board
+                    </button>
+<button class="px-3 py-1 text-sm font-medium rounded-md text-on-surface-variant hover:text-on-surface flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[16px]">format_list_bulleted</span>
+                        List
+                    </button>
+</div>
+</div>
+<!-- Avatars Cluster -->
+<div class="flex items-center">
+<div class="flex -space-x-2">
+<img alt="Team member" class="w-8 h-8 rounded-full border-2 border-surface-container-low object-cover" data-alt="Close-up portrait of a young professional woman with dark hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD555xsKR3K1Ml65tvbKGUV5vZKl1tnsEb4I_yoRXgtRvzyVmB5fnnB51uNziaOjmVVG13h2LaY40OJupBQwl1lxs00_Vj40X4x_Aw8H_FNKM5H2DBYN0yUIntvMGEtkHsunIhQSl9Y6vmX8cGt24KO7t7v9g7UIjmhy_9jTHzBqecCNQYWLdz7ve6wcjQ7Lrb3gtc0tnbBYoVSJgItegsjrL7_95ZgVrntAOrXdOIqva5prL-QxrA97UZ1eNRzl7cS-GM5Ox2YHJXI"/>
+<img alt="Team member" class="w-8 h-8 rounded-full border-2 border-surface-container-low object-cover" data-alt="Portrait of a young man with short hair looking at camera" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFyz_YNeAb_unaC8f9VOstluQ9NC6evPstc0RYurB6IRH28ZTrzlDkPXGdz63jaVqHiecO08ZU21UYOnYP_WBF5I1XdUaEdJNTV-4plpiTpsSt3nMD2GJiswYTYGkaP-Iw-qH7Zq9HCn4ZBWByBluA0dGEAI0Gbf2WkzoBD-qIYQWIwM7BDbSMp4AwuvJizSWsYmGA2S9izhVlQHOxMPFQ1ACGTF3-LPg4RwNqvX-k3i6Tw1iaurTPQbbiyG7NLbeW2ZwUmZ8XIFxp"/>
+<img alt="Team member" class="w-8 h-8 rounded-full border-2 border-surface-container-low object-cover" data-alt="Smiling woman with long hair in natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWiOI79t3hp0sq6rQHJf157XIrgVZblBtpWri0SsowW5-WsouGUrbtlRwFvTW5Tr4SsAJkFTtPJ5dHfMGMNOR9c2TUc6svFfAWIE6MzGd2zbO06dLDF5PEOvrxzeCELCH11BPCy8AwQkTzV2u6hHMAUDhZGgidnRC0a_hsjWGEhkAOVIu5DXennXR87cMnZAoQjm3pmx5PFKGs94ZDWhEGaAPWtwarj-B_6m9n5Ba7Mj8Txvbol6uTBia9BipCHIXbl0-WbKay-3A-"/>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-low bg-surface-container-highest flex items-center justify-center text-xs font-bold text-on-surface-variant">+3</div>
+</div>
+<button class="ml-3 text-sm font-medium text-primary hover:text-primary-container transition-colors">Share</button>
+</div>
+</div>
+<!-- Kanban Board Canvas (The Orchestrated Workspace) -->
+<main class="flex-1 overflow-x-auto overflow-y-hidden kanban-scroll p-8 pt-6 relative bg-surface">
+<!-- Subtle background texture/pattern if desired, keeping it clean for now -->
+<div class="flex gap-6 h-full pb-4 items-start w-max">
+<!-- COLUMN 1: To Do -->
+<div class="w-80 flex flex-col flex-shrink-0 h-full rounded-xl bg-surface-container-low p-3 relative overflow-hidden" style="box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.02);">
+<div class="flex justify-between items-center mb-4 px-2">
+<div class="flex items-center gap-2">
+<h3 class="font-bold text-on-background text-sm tracking-wide uppercase">To Do</h3>
+<span class="bg-surface-container-highest text-on-surface-variant text-xs py-0.5 px-2 rounded-full font-medium">3</span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high p-1 rounded-md transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</div>
+<!-- Cards Container -->
+<div class="flex-1 overflow-y-auto kanban-scroll flex flex-col gap-3 pr-1 pb-2">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl cursor-grab active:cursor-grabbing hover:bg-surface-container-high transition-colors group relative" style="box-shadow: 0 4px 20px -4px rgba(25, 28, 30, 0.06);">
+<div class="flex flex-wrap gap-2 mb-3">
+<span class="bg-error-container text-on-error-container text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-sm">High Priority</span>
+<span class="bg-primary-fixed text-on-primary-fixed text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-sm">Design</span>
+</div>
+<h4 class="text-sm font-semibold text-on-background mb-2 leading-snug">Design System Final Review &amp; Hand-off</h4>
+<p class="text-xs text-on-surface-variant mb-4 line-clamp-2">Ensure all typography tokens and color scales are documented in Figma before dev handoff.</p>
+<div class="flex justify-between items-end mt-auto pt-2 border-t border-outline-variant/15">
+<div class="flex items-center gap-1.5 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span>Oct 24</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">attach_file</span>
+<span>2</span>
+</div>
+<img alt="Assignee" class="w-6 h-6 rounded-full border border-surface-container-lowest object-cover" data-alt="Close-up portrait of a young professional woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2Yy-MoCLtmtx7bBsDY-lJMJlNyjuOXnyhZDMgM4kSXdgD0ZJf7roFEugWxE119M49HKqWr6hOJrsJvG95odldAXZXonrTj3UFZloZWB_f6RndphfweU1ArBiUoacp-33ZogukollTXo5BSqdLTO4GiraG75748YRWWgejEkkbpwdyK5AveNe2KOB6NzTbIluM7rJXZtq6ax2e2wzpwZ4bUjs1OmDNRnMSCPMEFpqOZujrY_wZ7H5NJvyUeGoXsYpYjQNfBm1eB3gJ"/>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl cursor-grab active:cursor-grabbing hover:bg-surface-container-high transition-colors group relative" style="box-shadow: 0 4px 20px -4px rgba(25, 28, 30, 0.06);">
+<div class="flex flex-wrap gap-2 mb-3">
+<span class="bg-secondary-container text-on-secondary-container text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-sm">Backend</span>
+</div>
+<h4 class="text-sm font-semibold text-on-background mb-2 leading-snug">Setup Authentication Microservice</h4>
+<div class="flex justify-between items-end mt-4 pt-2 border-t border-outline-variant/15">
+<div class="flex items-center gap-1.5 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span>Oct 26</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">chat_bubble_outline</span>
+<span>5</span>
+</div>
+<div class="w-6 h-6 rounded-full bg-secondary-fixed-dim text-on-secondary-fixed flex items-center justify-center text-[10px] font-bold border border-surface-container-lowest">
+                                        JD
+                                    </div>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl cursor-grab active:cursor-grabbing hover:bg-surface-container-high transition-colors group relative" style="box-shadow: 0 4px 20px -4px rgba(25, 28, 30, 0.06);">
+<div class="flex flex-wrap gap-2 mb-3">
+<span class="bg-primary-fixed text-on-primary-fixed text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-sm">Copywriting</span>
+</div>
+<h4 class="text-sm font-semibold text-on-background mb-2 leading-snug">Draft Landing Page Headlines</h4>
+<div class="flex justify-between items-end mt-4 pt-2 border-t border-outline-variant/15">
+<div class="flex items-center gap-1.5 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span>Oct 28</span>
+</div>
+<div class="flex items-center gap-3">
+<img alt="Assignee" class="w-6 h-6 rounded-full border border-surface-container-lowest object-cover" data-alt="Smiling woman with long hair in natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0JoIqo047zUrUuaT2lCm2dJU8kRNa71e17t8juH-dBtoNX-LLaThOzbSa6WB07WaFAkssS3vfEIThXQqk14C0FYarXDFASrPgvplec7SbtqmE1d08Yzmv1YqXWkkkhifa62C0yIwrweGTHwVverIado9IMQ_7u0yC79hGjQtZZcO0SmAXtOseWeqoCvd-qL4QtlHWz9JeINbN8GwARJmBLfOitlXY99U0UHSIgkCc8JUE4OKjaz26hVhnPXIsoAk3tQ2d4-jkcrDl"/>
+</div>
+</div>
+</div>
+</div>
+<!-- New Task Button -->
+<button class="mt-2 w-full flex items-center gap-2 py-2.5 px-4 rounded-lg border border-dashed border-outline-variant/50 text-on-surface-variant font-medium text-sm hover:bg-surface-container-highest hover:text-on-surface hover:border-outline-variant transition-all">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                        New Task
+                    </button>
+</div>
+<!-- COLUMN 2: In Progress -->
+<div class="w-80 flex flex-col flex-shrink-0 h-full rounded-xl bg-surface-container-low p-3 relative overflow-hidden" style="box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.02);">
+<div class="flex justify-between items-center mb-4 px-2">
+<div class="flex items-center gap-2">
+<h3 class="font-bold text-primary text-sm tracking-wide uppercase">In Progress</h3>
+<span class="bg-primary-container text-on-primary-container text-xs py-0.5 px-2 rounded-full font-medium">2</span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high p-1 rounded-md transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto kanban-scroll flex flex-col gap-3 pr-1 pb-2">
+<!-- Card 4 (Active/In Progress emphasis) -->
+<div class="bg-surface-container-lowest p-4 rounded-xl cursor-grab active:cursor-grabbing hover:bg-surface-container-high transition-colors relative border-l-4 border-primary" style="box-shadow: 0 8px 24px -4px rgba(0, 27, 202, 0.08);">
+<div class="flex flex-wrap gap-2 mb-3">
+<span class="bg-tertiary-container text-on-tertiary-container text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-sm">Frontend</span>
+<span class="bg-error-container text-on-error-container text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-sm">Urgent</span>
+</div>
+<h4 class="text-sm font-semibold text-on-background mb-2 leading-snug">Implement Kanban Drag &amp; Drop</h4>
+<!-- Progress Bar -->
+<div class="mb-4">
+<div class="flex justify-between text-[10px] font-bold text-on-surface-variant mb-1 uppercase tracking-wider">
+<span>Progress</span>
+<span>65%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 65%"></div>
+</div>
+</div>
+<div class="flex justify-between items-end pt-2 border-t border-outline-variant/15">
+<div class="flex items-center gap-1.5 text-xs text-error font-semibold">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span>Today</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">checklist</span>
+<span>4/6</span>
+</div>
+<img alt="Assignee" class="w-6 h-6 rounded-full border border-surface-container-lowest object-cover" data-alt="Portrait of a young man with short hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfhvpcjXZotCzQFzQ9XAVF_IWRdZX7opifiHMf_ZVcBumqccV-Z--PPh-F71cUjil0cnGlFE4hcET6szIevLN3e9aleuDORRbTzF4OKoy04Ka3rjvi99MlICaDljF1he4H-Wws-mC4JNw4FIBZ8bDmnufFo8aKpvNgRoDjEu1cq78ngCnfqEAa97HnBJIZs7WxE0LgbmLILvhGV2PPcfebae844_D6yLX8w9IWSiovJ2mciWYbr01v4oXprNMXMH4S9XcXnmkOLUHh"/>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl cursor-grab active:cursor-grabbing hover:bg-surface-container-high transition-colors group relative border-l-4 border-outline-variant/30" style="box-shadow: 0 4px 20px -4px rgba(25, 28, 30, 0.06);">
+<div class="flex flex-wrap gap-2 mb-3">
+<span class="bg-secondary-container text-on-secondary-container text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-sm">Research</span>
+</div>
+<h4 class="text-sm font-semibold text-on-background mb-2 leading-snug">Competitor Analysis Matrix</h4>
+<p class="text-xs text-on-surface-variant mb-4 line-clamp-2">Compile features from top 3 competitors into comparison spreadsheet.</p>
+<div class="flex justify-between items-end mt-auto pt-2 border-t border-outline-variant/15">
+<div class="flex items-center gap-1.5 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span>Oct 30</span>
+</div>
+<div class="flex items-center gap-3">
+<img alt="Assignee" class="w-6 h-6 rounded-full border border-surface-container-lowest object-cover" data-alt="Smiling woman with long hair in natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuFQUNHruD2PqOrC-HtWLeHvNpMAE06WruKeXI2dPtj2ooEzfDHKQvWVla4hQopuztPJ3mdBcFbUBbyFj6pa7zLhEKYdbt_Kt7ZM2lXzsi7wD9bR7-A33fYOR2-3hVTioqmgeND-ZvjH3ijF44-GD8FjkzDc49dcXBmoTLmxl8dFHECGB2cN9OV5_vU3w6XEejTzWaHr_Uyl02jUHplexjeQUfLoEsFUCEheLxm6gYBEaTVJpnUnUbL0ZGW13WWfF7SDVlvhUpjWLy"/>
+</div>
+</div>
+</div>
+</div>
+<button class="mt-2 w-full flex items-center gap-2 py-2.5 px-4 rounded-lg border border-dashed border-outline-variant/50 text-on-surface-variant font-medium text-sm hover:bg-surface-container-highest hover:text-on-surface hover:border-outline-variant transition-all">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                        New Task
+                    </button>
+</div>
+<!-- COLUMN 3: Under Review -->
+<div class="w-80 flex flex-col flex-shrink-0 h-full rounded-xl bg-surface-container-low p-3 relative overflow-hidden" style="box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.02);">
+<div class="flex justify-between items-center mb-4 px-2">
+<div class="flex items-center gap-2">
+<h3 class="font-bold text-tertiary-container text-sm tracking-wide uppercase">Under Review</h3>
+<span class="bg-surface-container-highest text-on-surface-variant text-xs py-0.5 px-2 rounded-full font-medium">1</span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high p-1 rounded-md transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto kanban-scroll flex flex-col gap-3 pr-1 pb-2">
+<!-- Card 6 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl cursor-grab active:cursor-grabbing hover:bg-surface-container-high transition-colors group relative" style="box-shadow: 0 4px 20px -4px rgba(25, 28, 30, 0.06);">
+<div class="absolute top-4 right-4 w-2 h-2 rounded-full bg-tertiary"></div>
+<div class="flex flex-wrap gap-2 mb-3">
+<span class="bg-primary-fixed text-on-primary-fixed text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-sm">Design</span>
+</div>
+<h4 class="text-sm font-semibold text-on-background mb-2 leading-snug">User Profile Settings Mockups</h4>
+<div class="bg-surface-container-low rounded-lg p-2 mb-4 mt-2 border border-outline-variant/20 flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[16px]">visibility</span>
+<span class="text-xs font-medium text-on-surface-variant">Awaiting feedback from Sarah</span>
+</div>
+<div class="flex justify-between items-end pt-2 border-t border-outline-variant/15">
+<div class="flex items-center gap-1.5 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span>Oct 22</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex -space-x-1">
+<img alt="Reviewer" class="w-6 h-6 rounded-full border border-surface-container-lowest object-cover" data-alt="Close-up portrait of a young professional woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7oCG1L2iGtJa_DTDxqukRmMJ86g0ajrKNxPqKkaJfn-BSu1-LB11yKKE5sTQB-ZE4_1kdqEpxuOBtH0oZTEWAoeWj15gwk3bxpaZwmLqFNyI5CnoncJA94JL0o600J7CX2Rs1SYvJzLQo0jPf1ccGbzdVqde-2-z7i9Wmx3GBIQwjEo45OtrOQK8yBrb4Eaxdes1Gmf7HBcr7e6Khu8RxXekZclGnT3k9fyFgRvw_aj0obD3paMbEukqltlwglupyG1i4V47IAgkv"/>
+<img alt="Assignee" class="w-6 h-6 rounded-full border border-surface-container-lowest object-cover" data-alt="Portrait of a young man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYy9jr8XteeDChtkIhdID2kNbIFvI6IjN7YlLxNhC1V6KDYQKXiqU3QUvOf5Ioi4v6L1xhPZRJJkIN8s4BS5cCfPU6dQbzZPyiwKOs9CkbpTrVhBubEq7OO7ubl-ncSEetolqrDR-mOqH4LJNtQi6N_hPpGJAzIf6WyixT4Ct2PVKJHLkvWzIPRlbP4MGgUYZrc0gYf4LNzZaXpLRGLow9xJD8wNKMhO0q4Gow2ZqCMIyReJySqZLmqkXkLO9m2tZYX8wGfsJmfYaz"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<button class="mt-2 w-full flex items-center gap-2 py-2.5 px-4 rounded-lg border border-dashed border-outline-variant/50 text-on-surface-variant font-medium text-sm hover:bg-surface-container-highest hover:text-on-surface hover:border-outline-variant transition-all">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                        New Task
+                    </button>
+</div>
+<!-- COLUMN 4: Done -->
+<div class="w-80 flex flex-col flex-shrink-0 h-full rounded-xl bg-surface-container-low p-3 relative overflow-hidden opacity-80 hover:opacity-100 transition-opacity" style="box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.02);">
+<div class="flex justify-between items-center mb-4 px-2">
+<div class="flex items-center gap-2">
+<h3 class="font-bold text-secondary text-sm tracking-wide uppercase">Done</h3>
+<span class="bg-surface-container-highest text-on-surface-variant text-xs py-0.5 px-2 rounded-full font-medium">2</span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high p-1 rounded-md transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto kanban-scroll flex flex-col gap-3 pr-1 pb-2">
+<!-- Card 7 (Completed) -->
+<div class="bg-surface-container-lowest p-4 rounded-xl cursor-grab active:cursor-grabbing hover:bg-surface-container-high transition-colors group relative border border-outline-variant/20" style="box-shadow: 0 2px 10px -4px rgba(25, 28, 30, 0.04);">
+<div class="flex items-start justify-between mb-2">
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-container-high text-on-surface-variant text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-sm line-through">Architecture</span>
+</div>
+<span class="material-symbols-outlined text-tertiary fill text-[20px]">check_circle</span>
+</div>
+<h4 class="text-sm font-semibold text-on-surface-variant mb-2 leading-snug line-through decoration-outline-variant/50">Database Schema Design</h4>
+<div class="flex justify-between items-end mt-4 pt-2 border-t border-outline-variant/15">
+<div class="flex items-center gap-1.5 text-xs text-on-surface-variant/70 font-medium">
+<span>Done Oct 20</span>
+</div>
+<div class="flex items-center gap-3 grayscale opacity-70">
+<div class="w-6 h-6 rounded-full bg-secondary-fixed-dim text-on-secondary-fixed flex items-center justify-center text-[10px] font-bold border border-surface-container-lowest">
+                                        JD
+                                    </div>
+</div>
+</div>
+</div>
+<!-- Card 8 (Completed) -->
+<div class="bg-surface-container-lowest p-4 rounded-xl cursor-grab active:cursor-grabbing hover:bg-surface-container-high transition-colors group relative border border-outline-variant/20" style="box-shadow: 0 2px 10px -4px rgba(25, 28, 30, 0.04);">
+<div class="flex items-start justify-between mb-2">
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-container-high text-on-surface-variant text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-sm line-through">DevOps</span>
+</div>
+<span class="material-symbols-outlined text-tertiary fill text-[20px]">check_circle</span>
+</div>
+<h4 class="text-sm font-semibold text-on-surface-variant mb-2 leading-snug line-through decoration-outline-variant/50">Configure CI/CD Pipeline</h4>
+<div class="flex justify-between items-end mt-4 pt-2 border-t border-outline-variant/15">
+<div class="flex items-center gap-1.5 text-xs text-on-surface-variant/70 font-medium">
+<span>Done Oct 18</span>
+</div>
+<div class="flex items-center gap-3 grayscale opacity-70">
+<img alt="Assignee" class="w-6 h-6 rounded-full border border-surface-container-lowest object-cover" data-alt="Portrait of a young man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUAEbzaz2VYSP_-v1th1xH3bNSQYgSawYO5riFQZhHQvp2WwTvguyoYhMZBENoA7BwedBE7qmiyL6DZUOm5FkkuEVvRnQRCXA2gwmuQBiV21IVlINAn0ZTDRVnRqdvNF2nimsQiFSscrhIPt4uyTjmopat4sS-7tRRiIqTvKF9NuVBb0b5QN0jkubUkXQlsGEjIaDEXFyJrIL695ud441HGQ4lB1g64pukEni5dnxePi9QjA91cGcbmlEeOwlQ58JUSzXKPtmNJf29"/>
+</div>
+</div>
+</div>
+</div>
+<button class="mt-2 w-full flex items-center gap-2 py-2.5 px-4 rounded-lg border border-dashed border-outline-variant/50 text-on-surface-variant font-medium text-sm hover:bg-surface-container-highest hover:text-on-surface hover:border-outline-variant transition-all">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                        New Task
+                    </button>
+</div>
+<!-- Spacer for scrolling -->
+<div class="w-8 flex-shrink-0"></div>
+</div>
+</main>
+</div>
+</body></html>

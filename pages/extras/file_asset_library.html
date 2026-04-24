@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Curator - File &amp; Asset Library</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error": "#ffffff",
+                      "primary-fixed": "#dfe0ff",
+                      "on-surface": "#191c1e",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "tertiary": "#004842",
+                      "on-secondary": "#ffffff",
+                      "inverse-on-surface": "#eff1f3",
+                      "surface-container": "#eceef0",
+                      "on-secondary-container": "#57657a",
+                      "tertiary-container": "#00625a",
+                      "surface-container-high": "#e6e8ea",
+                      "background": "#f7f9fb",
+                      "tertiary-fixed": "#89f5e7",
+                      "tertiary-fixed-dim": "#6bd8cb",
+                      "secondary-fixed-dim": "#b9c7df",
+                      "on-secondary-fixed-variant": "#3a485b",
+                      "primary": "#001bca",
+                      "on-tertiary-fixed-variant": "#005049",
+                      "surface-container-low": "#f2f4f6",
+                      "surface-container-highest": "#e0e3e5",
+                      "secondary-container": "#d5e3fc",
+                      "on-tertiary-container": "#72dfd1",
+                      "surface": "#f7f9fb",
+                      "inverse-surface": "#2d3133",
+                      "inverse-primary": "#bdc2ff",
+                      "on-primary-fixed-variant": "#1328d1",
+                      "surface-variant": "#e0e3e5",
+                      "surface-bright": "#f7f9fb",
+                      "on-background": "#191c1e",
+                      "secondary-fixed": "#d5e3fc",
+                      "error": "#ba1a1a",
+                      "primary-fixed-dim": "#bdc2ff",
+                      "on-surface-variant": "#454655",
+                      "on-primary-container": "#c5c9ff",
+                      "primary-container": "#2d3fe0",
+                      "surface-tint": "#3748e7",
+                      "outline": "#757687",
+                      "on-tertiary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "outline-variant": "#c5c5d8",
+                      "secondary": "#515f74",
+                      "on-primary": "#ffffff",
+                      "surface-dim": "#d8dadc",
+                      "on-tertiary-fixed": "#00201d",
+                      "on-secondary-fixed": "#0d1c2e",
+                      "on-primary-fixed": "#000865"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Inter"
+                      ],
+                      "body": [
+                              "Inter"
+                      ],
+                      "label": [
+                              "Inter"
+                      ]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: theme('colors.surface');
+            color: theme('colors.on-background');
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        .gradient-btn {
+            background: linear-gradient(135deg, theme('colors.primary'), theme('colors.primary-container'));
+        }
+        .ghost-border {
+            box-shadow: 0 0 0 1px theme('colors.outline-variant') inset;
+            opacity: 0.15;
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            border-radius: inherit;
+        }
+        .ambient-shadow {
+            box-shadow: 0 10px 40px -4px rgba(25, 28, 30, 0.06);
+        }
+        
+        /* Custom Scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: theme('colors.surface-container-highest');
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: theme('colors.outline');
+        }
+    </style>
+<style id="website-home-link-style">.website-home-link{position:fixed;right:18px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;gap:8px;padding:11px 14px;border-radius:12px;background:linear-gradient(135deg,#001bca,#2d3fe0);color:#fff;text-decoration:none;font:700 13px Inter,system-ui,sans-serif;box-shadow:0 18px 30px -16px rgba(25,28,30,.45)}.website-home-link:hover{filter:brightness(1.05)}</style></head>
+<body class="flex h-screen overflow-hidden antialiased bg-surface text-on-background selection:bg-primary-container selection:text-on-primary-container"><a class="website-home-link" href="../index.html">Website Home</a>
+<!-- SideNavBar (from JSON) -->
+<aside class="hidden md:flex flex-col h-full py-8 overflow-y-auto docked left top-0 h-screen w-64 bg-[#f2f4f6] dark:bg-[#1e293b] text-[#2D3FE0] dark:text-[#5c6cf2] font-['Inter'] text-sm tracking-wide uppercase font-bold shadow-none">
+<!-- Header -->
+<div class="px-6 mb-10 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-primary-container flex items-center justify-center text-white font-black text-xl shadow-lg">
+                C
+            </div>
+<div>
+<h1 class="text-xl font-bold text-[#2D3FE0] capitalize tracking-tight leading-tight">The Curator</h1>
+<p class="text-xs text-on-surface-variant normal-case font-medium">Management Suite</p>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="task_alt">task_alt</span>
+<span>My Tasks</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span>Projects</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="timeline">timeline</span>
+<span>Timeline</span>
+</a>
+<!-- Active State -->
+<a class="flex items-center gap-3 px-4 py-3 text-[#2D3FE0] dark:text-[#5c6cf2] bg-white dark:bg-[#0f172a] rounded-r-full mr-4 relative shadow-[0_4px_12px_rgba(45,63,224,0.08)]" href="#">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent rounded-r-full pointer-events-none"></div>
+<span class="material-symbols-outlined fill" data-icon="folder_open">folder_open</span>
+<span>Files</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Team</span>
+</a>
+</nav>
+<!-- CTA & Footer -->
+<div class="px-6 mt-auto space-y-6">
+<button class="w-full py-3 px-4 gradient-btn text-white rounded-lg font-bold text-sm hover:opacity-90 transition-opacity shadow-md flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+                Create Project
+            </button>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-[#454655] hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="help">help</span>
+<span class="text-xs">Help</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-[#454655] hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+<span class="text-xs">Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 bg-surface overflow-hidden relative">
+<!-- TopAppBar (from JSON) for Mobile / Hybrid -->
+<header class="flex justify-between items-center px-6 md:px-10 py-4 w-full docked full-width top-0 z-40 bg-surface text-[#2D3FE0] font-['Inter'] font-medium tracking-tight text-body-md flat-no-shadows">
+<!-- Mobile Menu Trigger -->
+<button class="md:hidden p-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all scale-95 active:duration-150">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<!-- Brand (Mobile Only) -->
+<div class="md:hidden text-2xl font-black tracking-tighter text-[#2D3FE0]">
+                Workspace
+            </div>
+<!-- Global Search & Actions -->
+<div class="hidden md:flex flex-1 items-center justify-between">
+<div class="relative w-96 max-w-xl">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full bg-surface-container-highest text-on-surface border-none rounded-lg pl-10 pr-4 py-2.5 text-sm focus:ring-0 focus:outline-none transition-shadow placeholder:text-on-surface-variant/70 focus:shadow-[0_0_0_2px_rgba(0,27,202,0.4)_inset]" placeholder="Search files, folders, or assets..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-[#454655] hover:bg-[#e6e8ea] rounded-lg transition-all scale-95 active:duration-150 relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<button class="p-2 text-[#454655] hover:bg-[#e6e8ea] rounded-lg transition-all scale-95 active:duration-150">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 ml-2 rounded-full overflow-hidden border-2 border-surface-container-high cursor-pointer hover:border-primary transition-colors">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="professional portrait of young woman with dark hair in soft natural light against neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSLfyePyftTEzFb_DjhrXW89MpKeZ5Mi74g8qDsZ8oGJFGxwYN7hAaRWMN5EzuHSjXylVGdoPMzRRZGoIky4owF-fiAVZwX4-ckvQclXCB5uCk_dvxQVQduV22BNGcOltnp9iJyjkj0SpTwEuRfwqdg4zpC5MKD1GN0m4wPRCGRlJJRJ-LusVeh1CVMXxoOT-F0oV5GsqDj1a7q6-So6w3SW-Wz1qSuBkXBcIIwmph2gF8PAZl4NQoOFn4zulZBYPKaNY40Ap4a5bo"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Header & Controls -->
+<div class="px-6 md:px-10 py-6 shrink-0 z-10 bg-surface">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-on-surface leading-none mb-2">Asset Library</h2>
+<p class="text-on-surface-variant text-sm font-medium">Curate and manage your project resources across all active campaigns.</p>
+</div>
+<div class="flex items-center gap-3">
+<!-- View Toggles -->
+<div class="flex bg-surface-container-low p-1 rounded-lg">
+<button class="p-1.5 rounded bg-surface-container-lowest text-primary shadow-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px] fill">grid_view</span>
+</button>
+<button class="p-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">view_list</span>
+</button>
+</div>
+<!-- Sort -->
+<div class="relative group">
+<button class="flex items-center gap-2 px-3 py-2 bg-surface-container-lowest hover:bg-surface-container-high text-on-surface-variant rounded-lg text-sm font-medium transition-colors shadow-sm border border-outline-variant/20">
+<span class="material-symbols-outlined text-[18px]">sort</span>
+                            Sort by: Date
+                            <span class="material-symbols-outlined text-[18px]">arrow_drop_down</span>
+</button>
+</div>
+<!-- Upload Action -->
+<button class="flex items-center gap-2 px-4 py-2 gradient-btn text-white rounded-lg text-sm font-bold shadow-md hover:shadow-lg transition-all active:scale-95">
+<span class="material-symbols-outlined text-[18px]">cloud_upload</span>
+                        Upload
+                    </button>
+</div>
+</div>
+</div>
+<!-- Scrollable Canvas -->
+<div class="flex-1 overflow-y-auto px-6 md:px-10 pb-20 scroll-smooth">
+<!-- Quick Access Folders (Bento Style) -->
+<div class="mb-12">
+<h3 class="text-sm font-bold text-primary tracking-wide uppercase mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">folder_special</span>
+                    Pinned Collections
+                </h3>
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+<!-- Folder Card 1 -->
+<div class="group relative bg-surface-container-lowest rounded-xl p-5 cursor-pointer hover:bg-surface-container-high transition-colors overflow-hidden border border-outline-variant/10">
+<div class="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-[20px]">more_vert</span></button>
+</div>
+<div class="w-12 h-12 rounded-lg bg-secondary-container flex items-center justify-center text-primary mb-4 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined fill text-[24px]">folder</span>
+</div>
+<h4 class="text-base font-bold text-on-surface mb-1">Brand Guidelines 2024</h4>
+<div class="flex items-center gap-3 text-xs text-on-surface-variant">
+<span>12 files</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>Updated 2h ago</span>
+</div>
+</div>
+<!-- Folder Card 2 -->
+<div class="group relative bg-surface-container-lowest rounded-xl p-5 cursor-pointer hover:bg-surface-container-high transition-colors overflow-hidden border border-outline-variant/10">
+<div class="w-12 h-12 rounded-lg bg-tertiary-container flex items-center justify-center text-tertiary-fixed mb-4 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined fill text-[24px]">image</span>
+</div>
+<h4 class="text-base font-bold text-on-surface mb-1">Campaign Photography</h4>
+<div class="flex items-center gap-3 text-xs text-on-surface-variant">
+<span>145 files</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>Updated yesterday</span>
+</div>
+</div>
+<!-- Folder Card 3 -->
+<div class="group relative bg-surface-container-lowest rounded-xl p-5 cursor-pointer hover:bg-surface-container-high transition-colors overflow-hidden border border-outline-variant/10">
+<div class="w-12 h-12 rounded-lg bg-error-container flex items-center justify-center text-error mb-4 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined fill text-[24px]">description</span>
+</div>
+<h4 class="text-base font-bold text-on-surface mb-1">Q3 Financial Reports</h4>
+<div class="flex items-center gap-3 text-xs text-on-surface-variant">
+<span>8 files</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>Updated Oct 12</span>
+</div>
+</div>
+<!-- Folder Card 4 (Add New) -->
+<div class="group relative bg-surface-container-low border-2 border-dashed border-outline-variant/40 rounded-xl p-5 cursor-pointer hover:bg-surface-container-highest hover:border-primary/50 transition-all flex flex-col items-center justify-center text-center">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant mb-3 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">add</span>
+</div>
+<h4 class="text-sm font-semibold text-on-surface-variant group-hover:text-primary transition-colors">New Collection</h4>
+</div>
+</div>
+</div>
+<!-- Recent Files Grid -->
+<div>
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-sm font-bold text-on-surface-variant tracking-wide uppercase">Recent Files</h3>
+<a class="text-xs font-semibold text-primary hover:text-primary-fixed-variant transition-colors" href="#">View All</a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+<!-- File Card 1: Image -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden cursor-pointer hover:-translate-y-1 hover:shadow-[0_12px_24px_-8px_rgba(25,28,30,0.1)] transition-all duration-300 border border-outline-variant/10">
+<div class="aspect-square relative overflow-hidden bg-surface-container">
+<img alt="Abstract composition" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="abstract geometric composition with flowing curves in deep blue and teal tones soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkaibNoMH1ifsrVh8YJLimKTPP1TaCa8ix718zb6Vlgll_lHhBQ2tDHv5nusruebtu8s1-1ZyahckyxZkGWOWYzWJLe_a4OThlh2rnDFWLKNK-70GapCYK32ZH2N-I8YJbncagkT7TaA-90SphkZnAAgoqDzf6k762jtKY7dLFWUWo4oJOtjwjVfihrfNeBc4QAFqlJL39uSPVt5M4FyvqDEDdfhpJra4lwZMfZck-FfYfzTfVu7GtIRH_3LWfgv_ySySyMtVITYe3"/>
+<div class="absolute top-2 left-2 bg-surface-container-lowest/90 backdrop-blur-sm px-2 py-1 rounded text-[10px] font-bold text-on-surface uppercase tracking-wider">PNG</div>
+</div>
+<div class="p-3">
+<h4 class="text-sm font-semibold text-on-surface truncate mb-1">Hero_Banner_v2.png</h4>
+<div class="flex justify-between items-center text-xs text-on-surface-variant">
+<span>2.4 MB</span>
+<span>Just now</span>
+</div>
+</div>
+</div>
+<!-- File Card 2: PDF -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden cursor-pointer hover:-translate-y-1 hover:shadow-[0_12px_24px_-8px_rgba(25,28,30,0.1)] transition-all duration-300 border border-outline-variant/10 flex flex-col">
+<div class="aspect-square relative bg-surface-container-low flex flex-col items-center justify-center p-6 text-center border-b border-surface">
+<div class="w-16 h-16 rounded-xl bg-error-container flex items-center justify-center text-error mb-3 shadow-inner">
+<span class="material-symbols-outlined text-[32px] fill">picture_as_pdf</span>
+</div>
+<div class="absolute top-2 left-2 bg-surface-container-lowest/90 backdrop-blur-sm px-2 py-1 rounded text-[10px] font-bold text-on-surface uppercase tracking-wider">PDF</div>
+<p class="text-xs text-on-surface-variant font-medium line-clamp-2">Project_Stratos_Brief_Final_Rev3</p>
+</div>
+<div class="p-3 mt-auto bg-surface-container-lowest">
+<h4 class="text-sm font-semibold text-on-surface truncate mb-1">Stratos_Brief.pdf</h4>
+<div class="flex justify-between items-center text-xs text-on-surface-variant">
+<span>845 KB</span>
+<span>2 hrs ago</span>
+</div>
+</div>
+</div>
+<!-- File Card 3: Spreadsheet -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden cursor-pointer hover:-translate-y-1 hover:shadow-[0_12px_24px_-8px_rgba(25,28,30,0.1)] transition-all duration-300 border border-outline-variant/10 flex flex-col">
+<div class="aspect-square relative bg-surface-container-low flex flex-col items-center justify-center p-6 text-center border-b border-surface">
+<div class="w-16 h-16 rounded-xl bg-[#e6f4ea] text-[#137333] flex items-center justify-center mb-3 shadow-inner">
+<span class="material-symbols-outlined text-[32px] fill">table</span>
+</div>
+<div class="absolute top-2 left-2 bg-surface-container-lowest/90 backdrop-blur-sm px-2 py-1 rounded text-[10px] font-bold text-on-surface uppercase tracking-wider">XLSX</div>
+<div class="w-full flex flex-col gap-1 mt-2 opacity-50">
+<div class="h-1 bg-outline-variant rounded w-full"></div>
+<div class="h-1 bg-outline-variant rounded w-5/6"></div>
+<div class="h-1 bg-outline-variant rounded w-4/6"></div>
+</div>
+</div>
+<div class="p-3 mt-auto bg-surface-container-lowest">
+<h4 class="text-sm font-semibold text-on-surface truncate mb-1">Q4_Budget_Estimates.xlsx</h4>
+<div class="flex justify-between items-center text-xs text-on-surface-variant">
+<span>1.2 MB</span>
+<span>Yesterday</span>
+</div>
+</div>
+</div>
+<!-- File Card 4: Image -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden cursor-pointer hover:-translate-y-1 hover:shadow-[0_12px_24px_-8px_rgba(25,28,30,0.1)] transition-all duration-300 border border-outline-variant/10">
+<div class="aspect-square relative overflow-hidden bg-surface-container">
+<img alt="Office interior" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="modern minimalist office interior with concrete floor warm wood accents and abundant natural sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3zrd_FyglYxiCv1Bs5twFHHLb2kWNaml1d1HmuLsBDiWlz5cVhY_230fx-mRtidpZKnQShLFcIIenoVd_N0sDRaNTxECV_-SJOnKvk6H6SShQrnF6I7iQbLjsEqyGawcyR8dK7F6phc9AMwcZhPlrDkxrzndWoFKqBwT4ScqMTJk632NnLuPJZU1PsdzxusNCewnQZiQFz1pJnR4zkxpx-BLa1HbJHCEHigNAf88VmPnlsq0EoORBIxvykDq-D9Lg8y5_YsndJzTy"/>
+<div class="absolute top-2 left-2 bg-surface-container-lowest/90 backdrop-blur-sm px-2 py-1 rounded text-[10px] font-bold text-on-surface uppercase tracking-wider">JPG</div>
+</div>
+<div class="p-3">
+<h4 class="text-sm font-semibold text-on-surface truncate mb-1">Office_Shoot_014.jpg</h4>
+<div class="flex justify-between items-center text-xs text-on-surface-variant">
+<span>4.8 MB</span>
+<span>Oct 24</span>
+</div>
+</div>
+</div>
+<!-- File Card 5: Doc -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden cursor-pointer hover:-translate-y-1 hover:shadow-[0_12px_24px_-8px_rgba(25,28,30,0.1)] transition-all duration-300 border border-outline-variant/10 flex flex-col hidden lg:flex">
+<div class="aspect-square relative bg-surface-container-low flex flex-col items-center justify-center p-6 text-center border-b border-surface">
+<div class="w-16 h-16 rounded-xl bg-primary-fixed text-primary flex items-center justify-center mb-3 shadow-inner">
+<span class="material-symbols-outlined text-[32px] fill">article</span>
+</div>
+<div class="absolute top-2 left-2 bg-surface-container-lowest/90 backdrop-blur-sm px-2 py-1 rounded text-[10px] font-bold text-on-surface uppercase tracking-wider">DOCX</div>
+</div>
+<div class="p-3 mt-auto bg-surface-container-lowest">
+<h4 class="text-sm font-semibold text-on-surface truncate mb-1">Meeting_Notes_Team.docx</h4>
+<div class="flex justify-between items-center text-xs text-on-surface-variant">
+<span>42 KB</span>
+<span>Oct 22</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Context Blade (Slide-out panel for file details - hidden by default, shown for structure) -->
+<aside class="hidden xl:block w-80 bg-surface-container-lowest border-l border-outline-variant/10 ambient-shadow z-30 overflow-y-auto">
+<div class="p-6">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold text-on-surface">File Details</h3>
+<button class="text-on-surface-variant hover:bg-surface-container p-1 rounded-full transition-colors">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Preview -->
+<div class="w-full aspect-video bg-surface-container rounded-lg overflow-hidden mb-6 relative group cursor-pointer">
+<img alt="Preview" class="w-full h-full object-cover" data-alt="abstract geometric composition with flowing curves in deep blue and teal tones soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYlkbht1ipOm9JjNTbJXheoBLmpMVZOWCvoGpY3H8RhCOIvo_MZfmg06L5ky85xbPIeql8gDWl-X6aEicnfNvWe38R5iqSACGYdrW-tPpJvtQsbVj9Eo40f-Ucu3Uo0LsP_6aQweLeFbjTKkJA2GsR_AZxWKqQ5uqRmSY3IARsQAQD_9CLwuhiYEANda-etnsBsq9honunMKasCxKijsV7xHkuh-PQRNQzSK3-i4j9LsgsyWjFRxfsqvI2zj4gjRyqyGhidUSXJAwT"/>
+<div class="absolute inset-0 bg-on-surface/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-3xl drop-shadow-md">open_in_full</span>
+</div>
+</div>
+<!-- Meta -->
+<h4 class="text-xl font-bold text-on-surface tracking-tight mb-2">Hero_Banner_v2.png</h4>
+<div class="flex gap-2 mb-8">
+<span class="px-2 py-1 bg-surface-container-high rounded text-xs font-semibold text-on-surface-variant">Image</span>
+<span class="px-2 py-1 bg-surface-container-high rounded text-xs font-semibold text-on-surface-variant">2.4 MB</span>
+</div>
+<div class="space-y-4">
+<div>
+<p class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-1">Information</p>
+<div class="bg-surface-container-low rounded-lg p-3 space-y-2">
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Dimensions</span>
+<span class="font-medium text-on-surface">2400 x 1600</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Uploaded by</span>
+<span class="font-medium text-on-surface">Sarah Chen</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Created</span>
+<span class="font-medium text-on-surface">Oct 26, 2023</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Modified</span>
+<span class="font-medium text-on-surface">Just now</span>
+</div>
+</div>
+</div>
+<div>
+<p class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-1">Tags</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-primary-fixed text-primary rounded-full text-xs font-medium cursor-pointer hover:bg-primary-fixed-dim transition-colors">Campaign 24</span>
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-xs font-medium cursor-pointer hover:bg-secondary-fixed-dim transition-colors">Web</span>
+<button class="px-3 py-1 border border-dashed border-outline-variant text-on-surface-variant rounded-full text-xs font-medium hover:bg-surface-container transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">add</span> Add Tag
+                        </button>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="mt-8 space-y-3 border-t border-outline-variant/10 pt-6">
+<button class="w-full py-2.5 bg-surface-container-highest text-on-surface rounded-lg text-sm font-semibold hover:bg-surface-dim transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">share</span> Share Link
+                </button>
+<button class="w-full py-2.5 bg-surface-container-highest text-on-surface rounded-lg text-sm font-semibold hover:bg-surface-dim transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span> Download
+                </button>
+<button class="w-full py-2.5 text-error hover:bg-error-container/50 rounded-lg text-sm font-semibold transition-colors flex items-center justify-center gap-2 mt-4">
+<span class="material-symbols-outlined text-[18px]">delete</span> Move to Trash
+                </button>
+</div>
+</div>
+</aside>
+</body></html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Curator - My Tasks</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#dfe0ff",
+                        "on-surface": "#191c1e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#004842",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container": "#eceef0",
+                        "on-secondary-container": "#57657a",
+                        "tertiary-container": "#00625a",
+                        "surface-container-high": "#e6e8ea",
+                        "background": "#f7f9fb",
+                        "tertiary-fixed": "#89f5e7",
+                        "tertiary-fixed-dim": "#6bd8cb",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "primary": "#001bca",
+                        "on-tertiary-fixed-variant": "#005049",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-container-highest": "#e0e3e5",
+                        "secondary-container": "#d5e3fc",
+                        "on-tertiary-container": "#72dfd1",
+                        "surface": "#f7f9fb",
+                        "inverse-surface": "#2d3133",
+                        "inverse-primary": "#bdc2ff",
+                        "on-primary-fixed-variant": "#1328d1",
+                        "surface-variant": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "on-background": "#191c1e",
+                        "secondary-fixed": "#d5e3fc",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#bdc2ff",
+                        "on-surface-variant": "#454655",
+                        "on-primary-container": "#c5c9ff",
+                        "primary-container": "#2d3fe0",
+                        "surface-tint": "#3748e7",
+                        "outline": "#757687",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c5c5d8",
+                        "secondary": "#515f74",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "on-tertiary-fixed": "#00201d",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "on-primary-fixed": "#000865"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style id="website-home-link-style">.website-home-link{position:fixed;right:18px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;gap:8px;padding:11px 14px;border-radius:12px;background:linear-gradient(135deg,#001bca,#2d3fe0);color:#fff;text-decoration:none;font:700 13px Inter,system-ui,sans-serif;box-shadow:0 18px 30px -16px rgba(25,28,30,.45)}.website-home-link:hover{filter:brightness(1.05)}</style></head>
+<body class="bg-surface text-on-surface font-body antialiased flex h-screen overflow-hidden"><a class="website-home-link" href="../index.html">Website Home</a>
+<!-- Shared Component: SideNavBar -->
+<!-- Applying exact style_ keys from JSON alongside necessary layout classes -->
+<nav class="bg-[#f2f4f6] dark:bg-[#1e293b] fixed left-0 top-0 h-screen w-64 shadow-none flex flex-col py-8 overflow-y-auto z-50 md:relative shrink-0 border-r-0">
+<!-- Header -->
+<div class="px-8 mb-10 flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl overflow-hidden bg-surface-container-highest shrink-0">
+<img alt="Organization Logo" class="w-full h-full object-cover" data-alt="Abstract minimalist geometric 3D logo with soft lighting and metallic blue hues" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1e5Ck9m45JqBSrFfZFquM-ggW6wr1n_a8Nzw5WzS-MXY2y3zEugJeB7OaUffGDfcY_8wwQ71OZNxiw8VpccCgQgKQLbZFLJ5zjR6XiD0RcDJN1eYWdui2EuveRppT8HKy836PBVSsaC_RvUz512bNCjnFSr9vC-a7Eo3hljkZUHLlmbjZALwn1kPAVkqFxLG7yFIKh_ZgF4EAi4RUgvroOZoPEqDCds1IOSSLQb0HX5nu6CUdjP5FEjbRiq3CyYiZ8qY2zNPykAQE"/>
+</div>
+<div>
+<h2 class="text-xl font-bold text-[#2D3FE0] tracking-tight">The Curator</h2>
+<p class="text-xs text-[#454655] font-medium tracking-wide">Management Suite</p>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<!-- 'My Tasks' is the active intent based on the prompt -->
+<div class="flex-1 font-['Inter'] text-sm tracking-wide uppercase font-bold flex flex-col gap-1">
+<a class="flex items-center gap-3 px-8 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+                Dashboard
+            </a>
+<!-- ACTIVE ITEM -->
+<!-- Active items use a subtle 135deg gradient background (translated to bg-gradient-to-br) -->
+<a class="flex items-center gap-3 px-8 py-3 text-[#2D3FE0] dark:text-[#5c6cf2] bg-white dark:bg-[#0f172a] rounded-r-full mr-4 bg-gradient-to-br from-white to-[#f7f9fb] shadow-sm relative group" href="#">
+<!-- Decorative indicator -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-[#2D3FE0] rounded-r-full"></div>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">task_alt</span>
+                My Tasks
+            </a>
+<a class="flex items-center gap-3 px-8 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">assignment</span>
+                Projects
+            </a>
+<a class="flex items-center gap-3 px-8 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">timeline</span>
+                Timeline
+            </a>
+<a class="flex items-center gap-3 px-8 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">folder_open</span>
+                Files
+            </a>
+<a class="flex items-center gap-3 px-8 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">bar_chart</span>
+                Reports
+            </a>
+<a class="flex items-center gap-3 px-8 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">group</span>
+                Team
+            </a>
+</div>
+<!-- CTA & Footer -->
+<div class="px-8 mt-auto flex flex-col gap-6">
+<!-- CTA Button using Glass & Gradient Rule -->
+<button class="w-full py-3 rounded-xl bg-gradient-to-br from-primary to-primary-container text-white font-bold text-sm tracking-wide uppercase shadow-sm hover:opacity-90 transition-opacity">
+                Create Project
+            </button>
+<div class="flex flex-col gap-1 font-['Inter'] text-sm tracking-wide uppercase font-bold">
+<a class="flex items-center gap-3 py-2 text-[#454655] dark:text-[#94a3b8] hover:text-[#2D3FE0] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">help</span>
+                    Help
+                </a>
+<a class="flex items-center gap-3 py-2 text-[#454655] dark:text-[#94a3b8] hover:text-[#2D3FE0] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">logout</span>
+                    Logout
+                </a>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<!-- Using surface-container-low as the sectioning layer per the No-Line Rule -->
+<main class="flex-1 bg-surface-container-low h-full overflow-y-auto custom-scrollbar">
+<div class="max-w-[1600px] mx-auto p-8 lg:p-12 xl:p-16 flex flex-col gap-10">
+<!-- Header Section -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="flex flex-col gap-2">
+<!-- Editorial Scale Typography -->
+<h1 class="text-4xl lg:text-5xl font-headline font-bold tracking-tight text-on-surface">My Tasks</h1>
+<p class="text-on-surface-variant text-body-md max-w-xl">Curated operational focus. 14 items require your attention across 3 active initiatives.</p>
+</div>
+<!-- Action / Sync -->
+<div class="flex items-center gap-4 text-on-surface-variant font-label text-sm">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+                        Last synced 2m ago
+                    </span>
+</div>
+</header>
+<!-- Tabs Navigation -->
+<!-- Utilizing Surface Hierarchy & Nesting. No borders. -->
+<div class="bg-surface-container p-1 rounded-xl inline-flex w-max shadow-sm">
+<button class="px-6 py-2.5 rounded-lg bg-surface-container-lowest text-primary font-label text-sm font-semibold shadow-[0_2px_8px_-4px_rgba(25,28,30,0.1)] transition-all">
+                    To Do
+                    <span class="ml-2 bg-primary-fixed text-on-primary-fixed-variant px-2 py-0.5 rounded-full text-xs font-bold">8</span>
+</button>
+<button class="px-6 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-sm font-medium transition-all">
+                    In Progress
+                    <span class="ml-2 bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded-full text-xs font-bold">4</span>
+</button>
+<button class="px-6 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-sm font-medium transition-all">
+                    Completed
+                </button>
+</div>
+<!-- Task Grid: Asymmetric Bento Style -->
+<!-- The "Zero Divider" Rule applied: gap used instead of lines -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<!-- Priority / Featured Task (Spans 2 cols) -->
+<!-- Uses tonal lifting: lowest on low -->
+<article class="col-span-1 md:col-span-2 bg-surface-container-lowest rounded-[1.25rem] p-8 flex flex-col justify-between gap-8 group hover:bg-surface-container-high transition-colors duration-300 relative overflow-hidden">
+<!-- Subtle background accent for high priority -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-error-container/20 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+<div class="flex flex-col gap-4 relative z-10">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant font-label text-sm font-bold tracking-wider uppercase">Project: Genesis Core</span>
+<span class="bg-error-container text-on-error-container px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wide flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">priority_high</span> Critical
+                            </span>
+</div>
+<h3 class="text-2xl font-headline font-bold text-on-surface leading-tight group-hover:text-primary transition-colors">
+                            Finalize Q3 Architectural Review &amp; Dependency Audit
+                        </h3>
+<p class="text-on-surface-variant text-body-md line-clamp-2">
+                            Review the primary infrastructure nodes against the new security compliance standards before the upcoming board presentation. Focus specifically on the legacy database transition plan.
+                        </p>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/15 relative z-10">
+<div class="flex items-center gap-4 text-on-surface-variant font-label text-sm">
+<div class="flex items-center gap-1.5 text-error">
+<span class="material-symbols-outlined text-[18px]">event</span>
+<span class="font-semibold">Due Today, 5:00 PM</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">forum</span>
+                                3 Comments
+                            </div>
+</div>
+<button class="bg-tertiary-container text-on-tertiary-container hover:bg-tertiary hover:text-on-tertiary px-5 py-2 rounded-lg font-label text-sm font-semibold transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">check</span> Resolve
+                        </button>
+</div>
+</article>
+<!-- Standard Task Card -->
+<article class="bg-surface-container-lowest rounded-xl p-6 flex flex-col gap-5 group hover:bg-surface-container-high transition-colors duration-300 shadow-[0_4px_24px_-8px_rgba(25,28,30,0.04)]">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant font-label text-xs font-bold tracking-wider uppercase">Marketing Q3</span>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wide">
+                            Medium
+                        </span>
+</div>
+<h3 class="text-lg font-headline font-semibold text-on-surface leading-snug group-hover:text-primary transition-colors">
+                        Draft Copy for Fall Campaign Landing Page
+                    </h3>
+<div class="mt-auto pt-4 flex items-center justify-between text-on-surface-variant font-label text-sm border-t border-outline-variant/15">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span>Oct 24</span>
+</div>
+<!-- Secondary tinted button -->
+<button class="w-8 h-8 rounded-md bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-tint hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</article>
+<!-- Standard Task Card with Progress -->
+<article class="bg-surface-container-lowest rounded-xl p-6 flex flex-col gap-5 group hover:bg-surface-container-high transition-colors duration-300 shadow-[0_4px_24px_-8px_rgba(25,28,30,0.04)]">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant font-label text-xs font-bold tracking-wider uppercase">Product Design</span>
+<span class="bg-surface-container text-on-surface px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wide">
+                            Low
+                        </span>
+</div>
+<h3 class="text-lg font-headline font-semibold text-on-surface leading-snug group-hover:text-primary transition-colors">
+                        Update UI Component Library Tokens
+                    </h3>
+<!-- Progress Indicator -->
+<div class="flex flex-col gap-2 mt-2">
+<div class="flex justify-between text-xs font-label text-on-surface-variant">
+<span>Progress</span>
+<span>4/12 Subtasks</span>
+</div>
+<div class="w-full h-1.5 bg-tertiary-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 33%"></div>
+</div>
+</div>
+<div class="mt-auto pt-4 flex items-center justify-between text-on-surface-variant font-label text-sm border-t border-outline-variant/15">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span>Oct 28</span>
+</div>
+</div>
+</article>
+<!-- Standard Task Card -->
+<article class="bg-surface-container-lowest rounded-xl p-6 flex flex-col gap-5 group hover:bg-surface-container-high transition-colors duration-300 shadow-[0_4px_24px_-8px_rgba(25,28,30,0.04)]">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant font-label text-xs font-bold tracking-wider uppercase">Client Onboarding</span>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wide">
+                            Medium
+                        </span>
+</div>
+<h3 class="text-lg font-headline font-semibold text-on-surface leading-snug group-hover:text-primary transition-colors">
+                        Prepare Discovery Workshop Deck for Acme Corp
+                    </h3>
+<p class="text-on-surface-variant text-sm line-clamp-2">Incorporate the new brand assets provided yesterday.</p>
+<div class="mt-auto pt-4 flex items-center justify-between text-on-surface-variant font-label text-sm border-t border-outline-variant/15">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span>Oct 25</span>
+</div>
+</div>
+</article>
+<!-- Small Info Card (Bento Filler) -->
+<article class="bg-primary-container rounded-xl p-6 flex flex-col items-center justify-center text-center gap-3 relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary to-primary-container opacity-50 pointer-events-none"></div>
+<span class="material-symbols-outlined text-4xl text-on-primary-container relative z-10" style="font-variation-settings: 'FILL' 1;">insights</span>
+<h3 class="text-lg font-headline font-semibold text-white relative z-10">Velocity is up</h3>
+<p class="text-on-primary-container text-sm relative z-10">You've completed 12 tasks this week. 15% above average.</p>
+</article>
+</div>
+</div>
+</main>
+</body></html>

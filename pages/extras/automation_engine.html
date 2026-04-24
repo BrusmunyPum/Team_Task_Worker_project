@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Curator - Automations</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-tint": "#3748e7",
+                        "primary": "#001bca",
+                        "primary-container": "#2d3fe0",
+                        "on-secondary-container": "#57657a",
+                        "on-primary-fixed": "#000865",
+                        "surface-dim": "#d8dadc",
+                        "background": "#f7f9fb",
+                        "outline-variant": "#c5c5d8",
+                        "tertiary-container": "#00625a",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#eceef0",
+                        "on-background": "#191c1e",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "on-primary-container": "#c5c9ff",
+                        "on-surface": "#191c1e",
+                        "on-tertiary-container": "#72dfd1",
+                        "on-primary-fixed-variant": "#1328d1",
+                        "tertiary-fixed": "#89f5e7",
+                        "surface": "#f7f9fb",
+                        "primary-fixed-dim": "#bdc2ff",
+                        "on-surface-variant": "#454655",
+                        "inverse-surface": "#2d3133",
+                        "surface-variant": "#e0e3e5",
+                        "secondary-container": "#d5e3fc",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "secondary-fixed": "#d5e3fc",
+                        "secondary": "#515f74",
+                        "primary-fixed": "#dfe0ff",
+                        "inverse-primary": "#bdc2ff",
+                        "surface-container-low": "#f2f4f6",
+                        "outline": "#757687",
+                        "surface-bright": "#f7f9fb",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "on-tertiary-fixed": "#00201d",
+                        "tertiary-fixed-dim": "#6bd8cb",
+                        "surface-container-highest": "#e0e3e5",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#e6e8ea",
+                        "tertiary": "#004842",
+                        "on-tertiary-fixed-variant": "#005049",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<style id="website-home-link-style">.website-home-link{position:fixed;right:18px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;gap:8px;padding:11px 14px;border-radius:12px;background:linear-gradient(135deg,#001bca,#2d3fe0);color:#fff;text-decoration:none;font:700 13px Inter,system-ui,sans-serif;box-shadow:0 18px 30px -16px rgba(25,28,30,.45)}.website-home-link:hover{filter:brightness(1.05)}</style></head>
+<body class="bg-surface text-on-surface h-screen flex overflow-hidden"><a class="website-home-link" href="../index.html">Website Home</a>
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-screen w-64 docked left top-0 bg-[#f2f4f6] dark:bg-[#1e293b] flex flex-col h-full py-8 overflow-y-auto shrink-0 border-r border-transparent z-10" style="box-shadow: 4px 0 24px -4px rgba(25, 28, 30, 0.06);">
+<div class="px-8 mb-8 flex flex-col items-start gap-4">
+<div class="w-12 h-12 rounded-lg bg-gradient-to-br from-primary to-primary-container flex items-center justify-center text-on-primary font-bold text-xl shadow-md">
+                TC
+            </div>
+<div>
+<h1 class="text-xl font-bold text-[#2D3FE0] font-headline tracking-tighter">The Curator</h1>
+<p class="text-xs text-on-surface-variant uppercase tracking-wider font-semibold">Management Suite</p>
+</div>
+</div>
+<div class="px-4 mb-6">
+<button class="w-full py-3 px-4 rounded-xl bg-gradient-to-br from-primary to-primary-container text-on-primary font-bold shadow-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">add</span>
+                Create Project
+            </button>
+</div>
+<ul class="flex-1 space-y-1">
+<li><a class="flex items-center gap-3 px-4 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200 font-['Inter'] text-sm tracking-wide uppercase font-bold" href="#"><span class="material-symbols-outlined">dashboard</span> Dashboard</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200 font-['Inter'] text-sm tracking-wide uppercase font-bold" href="#"><span class="material-symbols-outlined">task_alt</span> My Tasks</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200 font-['Inter'] text-sm tracking-wide uppercase font-bold" href="#"><span class="material-symbols-outlined">assignment</span> Projects</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200 font-['Inter'] text-sm tracking-wide uppercase font-bold" href="#"><span class="material-symbols-outlined">timeline</span> Timeline</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200 font-['Inter'] text-sm tracking-wide uppercase font-bold" href="#"><span class="material-symbols-outlined">folder_open</span> Files</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200 font-['Inter'] text-sm tracking-wide uppercase font-bold" href="#"><span class="material-symbols-outlined">bar_chart</span> Reports</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200 font-['Inter'] text-sm tracking-wide uppercase font-bold" href="#"><span class="material-symbols-outlined">group</span> Team</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-[#2D3FE0] dark:text-[#5c6cf2] bg-white dark:bg-[#0f172a] rounded-r-full mr-4 font-['Inter'] text-sm tracking-wide uppercase font-bold shadow-sm" href="#"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">smart_toy</span> Automations</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200 font-['Inter'] text-sm tracking-wide uppercase font-bold" href="#"><span class="material-symbols-outlined">hub</span> Client Portal</a></li>
+</ul>
+<div class="mt-auto px-4 border-t border-outline-variant/15 pt-4">
+<ul class="space-y-1">
+<li><a class="flex items-center gap-3 px-4 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200 font-['Inter'] text-sm tracking-wide uppercase font-bold" href="#"><span class="material-symbols-outlined">help</span> Help</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#334155] transition-colors duration-200 font-['Inter'] text-sm tracking-wide uppercase font-bold" href="#"><span class="material-symbols-outlined">logout</span> Logout</a></li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col h-screen overflow-hidden bg-surface relative">
+<!-- TopNavBar (Mobile Only) -->
+<header class="md:hidden flex justify-between items-center px-6 py-4 w-full bg-[#f7f9fb] dark:bg-[#0f172a] docked full-width top-0 z-40 no-border tonal-shift-surface flat-no-shadows">
+<div class="text-2xl font-black tracking-tighter text-[#2D3FE0] dark:text-[#5c6cf2]">The Curator</div>
+<div class="flex items-center gap-4">
+<button class="text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#1e293b] rounded-lg transition-all p-2"><span class="material-symbols-outlined">notifications</span></button>
+<button class="text-[#454655] dark:text-[#94a3b8] hover:bg-[#e6e8ea] dark:hover:bg-[#1e293b] rounded-lg transition-all p-2"><span class="material-symbols-outlined">settings</span></button>
+</div>
+</header>
+<!-- Canvas Header -->
+<div class="px-8 py-8 flex justify-between items-end flex-shrink-0 z-0">
+<div>
+<h2 class="text-3xl font-bold tracking-tight text-on-surface font-headline mb-2">Task Completion Workflow</h2>
+<p class="text-on-surface-variant text-sm font-body max-w-2xl">Visual builder for automated actions. Changes are saved automatically.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 rounded-lg bg-surface-container-high text-on-surface font-semibold text-sm hover:bg-surface-variant transition-colors">Test Run</button>
+<button class="px-4 py-2 rounded-lg bg-tertiary text-on-tertiary font-semibold text-sm hover:bg-tertiary-container transition-colors shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">play_arrow</span>
+                    Publish
+                </button>
+</div>
+</div>
+<!-- Workflow Builder Area -->
+<div class="flex-1 overflow-auto p-8 relative">
+<!-- Grid Background Pattern -->
+<div class="absolute inset-0 z-[-1] opacity-20" style="background-image: radial-gradient(circle at 1px 1px, var(--tw-colors-outline-variant) 1px, transparent 0); background-size: 24px 24px;"></div>
+<div class="max-w-4xl mx-auto relative min-h-[600px]">
+<!-- Trigger Node -->
+<div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-80 bg-surface-container-lowest rounded-xl p-5 shadow-[0_4px_24px_-4px_rgba(25,28,30,0.06)] border border-outline-variant/15 group hover:shadow-[0_8px_32px_-4px_rgba(25,28,30,0.1)] transition-all">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined p-1.5 bg-primary-container/10 rounded-md">bolt</span>
+<span class="text-xs font-bold uppercase tracking-wider">Trigger</span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-sm">more_horiz</span></button>
+</div>
+<h3 class="text-base font-semibold text-on-surface mb-1">Task Status Changes</h3>
+<p class="text-xs text-on-surface-variant mb-4">When a task is updated in any project.</p>
+<div class="bg-surface-container-low p-3 rounded-lg">
+<div class="flex items-center justify-between text-sm">
+<span class="text-on-surface-variant font-medium">Status becomes</span>
+<span class="px-2 py-1 bg-tertiary-container/20 text-tertiary font-semibold rounded text-xs">Done</span>
+</div>
+</div>
+<!-- Output Port -->
+<div class="absolute -bottom-3 left-1/2 transform -translate-x-1/2 w-6 h-6 bg-surface-container-lowest border-2 border-primary rounded-full flex items-center justify-center z-10 cursor-crosshair">
+<div class="w-2 h-2 bg-primary rounded-full"></div>
+</div>
+</div>
+<!-- SVG Connecting Line -->
+<svg class="absolute top-[160px] left-1/2 transform -translate-x-1/2 w-px h-16 overflow-visible" style="z-index: -1;">
+<line stroke="var(--tw-colors-outline-variant)" stroke-dasharray="4 4" stroke-width="2" x1="0" x2="0" y1="0" y2="64"></line>
+</svg>
+<!-- Action Node 1 -->
+<div class="absolute top-[224px] left-[10%] w-80 bg-surface-container-lowest rounded-xl p-5 shadow-[0_4px_24px_-4px_rgba(25,28,30,0.06)] border border-outline-variant/15 group hover:shadow-[0_8px_32px_-4px_rgba(25,28,30,0.1)] transition-all">
+<!-- Input Port -->
+<div class="absolute -top-3 left-1/2 transform -translate-x-1/2 w-6 h-6 bg-surface-container-lowest border-2 border-outline-variant rounded-full flex items-center justify-center z-10">
+<div class="w-2 h-2 bg-outline-variant rounded-full group-hover:bg-primary transition-colors"></div>
+</div>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2 text-secondary">
+<span class="material-symbols-outlined p-1.5 bg-secondary-container/30 rounded-md">forum</span>
+<span class="text-xs font-bold uppercase tracking-wider">Action</span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-sm">more_horiz</span></button>
+</div>
+<h3 class="text-base font-semibold text-on-surface mb-1">Notify on Slack</h3>
+<p class="text-xs text-on-surface-variant mb-4">Send a message to a specific channel.</p>
+<div class="bg-surface-container-low p-3 rounded-lg space-y-2">
+<div class="flex items-center justify-between text-sm">
+<span class="text-on-surface-variant font-medium">Channel</span>
+<span class="text-on-surface font-semibold text-xs">#project-updates</span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<span class="text-on-surface-variant font-medium">Mention</span>
+<span class="text-on-surface font-semibold text-xs">@channel</span>
+</div>
+</div>
+</div>
+<!-- SVG Connecting Line -->
+<svg class="absolute top-[160px] left-1/2 w-[30%] h-[64px] overflow-visible" style="z-index: -1;">
+<path d="M 0 0 C 0 32, -150 32, -150 64" fill="none" stroke="var(--tw-colors-outline-variant)" stroke-dasharray="4 4" stroke-width="2"></path>
+</svg>
+<!-- Action Node 2 -->
+<div class="absolute top-[224px] right-[10%] w-80 bg-surface-container-lowest rounded-xl p-5 shadow-[0_4px_24px_-4px_rgba(25,28,30,0.06)] border border-outline-variant/15 group hover:shadow-[0_8px_32px_-4px_rgba(25,28,30,0.1)] transition-all">
+<!-- Input Port -->
+<div class="absolute -top-3 left-1/2 transform -translate-x-1/2 w-6 h-6 bg-surface-container-lowest border-2 border-outline-variant rounded-full flex items-center justify-center z-10">
+<div class="w-2 h-2 bg-outline-variant rounded-full group-hover:bg-primary transition-colors"></div>
+</div>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2 text-secondary">
+<span class="material-symbols-outlined p-1.5 bg-secondary-container/30 rounded-md">inventory_2</span>
+<span class="text-xs font-bold uppercase tracking-wider">Action</span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-sm">more_horiz</span></button>
+</div>
+<h3 class="text-base font-semibold text-on-surface mb-1">Move to Archive</h3>
+<p class="text-xs text-on-surface-variant mb-4">Relocate task to an archive project.</p>
+<div class="bg-surface-container-low p-3 rounded-lg">
+<div class="flex items-center justify-between text-sm">
+<span class="text-on-surface-variant font-medium">Destination</span>
+<span class="text-on-surface font-semibold text-xs">Q3 Archive</span>
+</div>
+</div>
+</div>
+<!-- SVG Connecting Line -->
+<svg class="absolute top-[160px] left-1/2 w-[30%] h-[64px] overflow-visible" style="z-index: -1;">
+<path d="M 0 0 C 0 32, 150 32, 150 64" fill="none" stroke="var(--tw-colors-outline-variant)" stroke-dasharray="4 4" stroke-width="2"></path>
+</svg>
+<!-- Add Node Button (Floating) -->
+<button class="absolute top-[160px] left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-surface-container-lowest border border-outline-variant/30 rounded-full flex items-center justify-center shadow-sm hover:shadow-md hover:bg-surface-container-high transition-all text-on-surface-variant hover:text-primary z-20">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+</main>
+</body></html>
